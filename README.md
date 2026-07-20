@@ -2,7 +2,7 @@
 
 Small Quarkus + Quinoa UI that calls `GreetingResource` from `demo-quarkus-k8s`.
 
-The UI is served under `/quinoa` and lets you configure the backend API base URL in the page.
+The UI is served under `/demo/` and uses the same-origin `/api` gateway path by default. The backend API base URL can still be changed in the page for local development.
 
 ## Extensions Used Here
 
@@ -81,7 +81,7 @@ Open the UI:
 minikube service demo-quarkus-ui-k8s --url
 ```
 
-Then open `<ui-url>/quinoa` and set the API base URL to the backend service URL:
+Then open `<ui-url>/demo/`. When running outside `bruno-cloud`, set the API base URL to the backend service URL:
 
 ```shell
 minikube service demo-quarkus-k8s --url
@@ -150,6 +150,6 @@ If you want to learn more about building native executables, please consult <htt
 
 ### Quinoa
 
-Quinoa codestart added a tiny Vite app in src/main/webui. The page is configured to be visible on <a href="/quinoa">/quinoa</a>.
+Quinoa codestart added a tiny Vite app in src/main/webui. The page is configured to be visible on <a href="/demo/">/demo/</a>.
 
 [Related guide section...](https://quarkiverse.github.io/quarkiverse-docs/quarkus-quinoa/dev/index.html)

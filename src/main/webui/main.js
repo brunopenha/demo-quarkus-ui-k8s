@@ -1,6 +1,7 @@
 import './style.css'
+import { buildApiUrl, defaultApiBaseUrl } from './api.js'
 
-const defaultApiBaseUrl = localStorage.getItem('greeting-api-base-url') || 'http://localhost:8080'
+const configuredApiBaseUrl = localStorage.getItem('greeting-api-base-url') || defaultApiBaseUrl
 
 document.querySelector('#app').innerHTML = `
   <main class="shell">
@@ -14,7 +15,7 @@ document.querySelector('#app').innerHTML = `
       <h2 id="connection-title">Service connection</h2>
       <label for="api-base-url">API base URL</label>
       <div class="inline-form">
-        <input id="api-base-url" type="url" value="${defaultApiBaseUrl}" />
+        <input id="api-base-url" type="text" value="${configuredApiBaseUrl}" />
         <button id="save-api-base-url" type="button">Save</button>
       </div>
     </section>
@@ -50,7 +51,7 @@ const helloResult = document.querySelector('#hello-result')
 const primeResult = document.querySelector('#prime-result')
 
 function apiUrl(path) {
-  return `${apiBaseUrlInput.value.replace(/\/$/, '')}${path}`
+  return buildApiUrl(apiBaseUrlInput.value, path)
 }
 
 async function loadText(path) {
